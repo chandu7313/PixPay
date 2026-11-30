@@ -1,0 +1,21 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "npm --prefix celebrare/backend install && npm --prefix celebrare/frontend install",
+  "buildCommand": "npm --prefix celebrare/frontend run build",
+  "outputDirectory": "celebrare/frontend/dist",
+  "functions": {
+    "api/index.js": {
+      "includeFiles": "celebrare/**"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/index.js"
+    },
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

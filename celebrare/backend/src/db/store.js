@@ -12,8 +12,12 @@ import {
 import { supabase } from './supabase.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const LOCAL_PRIVATE_UPLOADS_DIR = path.resolve(__dirname, '../../uploads/private-originals');
-const LOCAL_PUBLIC_PREVIEWS_DIR = path.resolve(__dirname, '../../uploads/public-previews');
+const LOCAL_PRIVATE_UPLOADS_DIR = process.env.VERCEL
+  ? '/tmp/celebrare-uploads/private-originals'
+  : path.resolve(__dirname, '../../uploads/private-originals');
+const LOCAL_PUBLIC_PREVIEWS_DIR = process.env.VERCEL
+  ? '/tmp/celebrare-uploads/public-previews'
+  : path.resolve(__dirname, '../../uploads/public-previews');
 
 const demoState = {
   photographers: structuredClone(SEED_PHOTOGRAPHERS),

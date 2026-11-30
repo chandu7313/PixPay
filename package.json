@@ -1,0 +1,8 @@
+{
+  "name": "celebrare-monorepo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "npm --prefix celebrare/frontend run build"
+  }
+}
