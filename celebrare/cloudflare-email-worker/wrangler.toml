@@ -1,0 +1,18 @@
+name = "celebrare-email-worker"
+main = "src/index.js"
+compatibility_date = "2025-02-01"
+
+[vars]
+# Replace with your deployed Express backend URL
+BACKEND_WEBHOOK_URL = "https://api.celebrare.app"
+
+# Trusted Cloudflare authserv-id values stamped by Cloudflare Email Routing MX
+CLOUDFLARE_AUTHSERV_IDS = "mx.cloudflare.net,cloudflare"
+
+# All real bank integrations remain DISABLED by default until their exact
+# notification format and SPF/DKIM/DMARC alignment are verified against live emails.
+# Example opt-in after verification: ENABLED_BANKS = "HDFC,ICICI"
+ENABLED_BANKS = ""
+
+# Configure via `wrangler secret put WEBHOOK_SHARED_SECRET`
+# WEBHOOK_SHARED_SECRET = ""

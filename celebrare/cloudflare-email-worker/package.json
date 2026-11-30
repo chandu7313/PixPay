@@ -1,0 +1,18 @@
+{
+  "name": "celebrare-email-worker",
+  "version": "1.0.0",
+  "description": "Cloudflare Email Worker that parses bank UPI credit alert emails and forwards signed payloads to Celebrare backend",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "postal-mime": "^2.4.1"
+  },
+  "devDependencies": {
+    "wrangler": "^3.107.0"
+  }
+}
