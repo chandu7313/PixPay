@@ -565,6 +565,11 @@ ALTER TABLE payment_requests ENABLE ROW LEVEL SECURITY;
 ALTER TABLE bank_transactions ENABLE ROW LEVEL SECURITY;
 ALTER TABLE photo_entitlements ENABLE ROW LEVEL SECURITY;
 
+GRANT USAGE ON SCHEMA public TO service_role;
+GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO service_role;
+GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO service_role;
+GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA public TO service_role;
+
 -- -----------------------------------------------------------------------------
 -- 11. Storage Buckets (Originals strictly private; previews public)
 -- -----------------------------------------------------------------------------
