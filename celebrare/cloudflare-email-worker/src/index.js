@@ -50,7 +50,7 @@ export async function processIncomingEmailMessage(message, env) {
   const auth = parseTrustedCloudflareAuth(orderedHeaders, trustedAuthservIds);
 
   const policies = resolveEnabledBanks(env.ENABLED_BANKS || '');
-  const senderAddress = message.from || parsedEmail.from?.address || '';
+  const senderAddress = parsedEmail.from?.address || message.from || '';
   const senderDomain = extractEmailDomain(senderAddress);
   const policy = findBankPolicyByDomain(auth.dkimDomain || senderDomain, policies);
   const authCheck = evaluateBankAuthPolicy({ senderFrom: senderAddress, auth, policy });

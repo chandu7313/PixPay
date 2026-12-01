@@ -3,8 +3,8 @@ main = "src/index.js"
 compatibility_date = "2025-02-01"
 
 [vars]
-# Replace with your deployed Express backend URL
-BACKEND_WEBHOOK_URL = "https://api.celebrare.app"
+# Live Celebrare backend API URL on Vercel
+BACKEND_WEBHOOK_URL = "https://pixpay-two.vercel.app"
 
 # Trusted Cloudflare authserv-id values stamped by Cloudflare Email Routing MX
 CLOUDFLARE_AUTHSERV_IDS = "mx.cloudflare.net,cloudflare"
